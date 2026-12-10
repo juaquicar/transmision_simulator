@@ -17,6 +17,7 @@ const mode = () => (g("MODE") > 0 ? 1 : 0);
 
 // ------------------------------------------------------------------ state
 const st = {
+  simple: (() => { try { return localStorage.getItem("shannonlab.ui") !== "adv"; } catch (e) { return true; } })(),
   running: true,
   speed: 1,
   sig: "",
@@ -77,6 +78,15 @@ function applyPreset(pr, keepText) {
   refreshAll();
 }
 
+// basic / advanced interface
+function setUi(simple) {
+  st.simple = simple;
+  try { localStorage.setItem("shannonlab.ui", simple ? "simple" : "adv"); } catch (e) {}
+  if (simple && g("LINK_MODE") === 1) { eng.set("LINK_MODE", 0); eng.apply(); }
+  refreshAll();
+}
+document.querySelectorAll("#uiSwitch button").forEach((b) => (b.onclick = () => setUi(b.dataset.ui === "simple")));
+
 // mode switch
 document.querySelectorAll("#modeSwitch button").forEach((b) => (b.onclick = () => setMode(+b.dataset.mode)));
 function setMode(m) {
@@ -119,6 +129,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "r") $("btnReset").click();
   if (e.key === "d") setMode(0);
   if (e.key === "a") setMode(1);
+  if (e.key === "b") setUi(!st.simple);
   if (e.key === "Escape") $("help").classList.add("hidden");
 });
 
@@ -145,9 +156,13 @@ function refreshAll() {
   const m = mode();
   window.__mode = m;
   document.querySelectorAll("#modeSwitch button").forEach((b) => b.classList.toggle("on", +b.dataset.mode === m));
-  txC.refresh(m);
-  chC.refresh(m);
-  rxC.refresh(m);
+  const simple = st.simple;
+  document.body.classList.toggle("simple", simple);
+  document.body.classList.toggle("ana", m === 1);
+  document.querySelectorAll("#uiSwitch button").forEach((b) => b.classList.toggle("on", (b.dataset.ui === "simple") === simple));
+  txC.refresh(m, simple);
+  chC.refresh(m, simple);
+  rxC.refresh(m, simple);
   const pr = g("PROBE");
   $("probeName").textContent = (m ? PROBES_ANA : PROBES_DIG)[pr] || "—";
   // signature for BER point store
@@ -651,4 +666,4 @@ stepOnce();
 requestAnimationFrame(loop);
 
 // expose for automation (video recording / debugging)
-window.shannon = { eng, applyPreset, PRESETS, setMode, refreshAll, setRunning, startSweep, st, toast, rxHeat };
+window.shannon = { setUi, eng, applyPreset, PRESETS, setMode, refreshAll, setRunning, startSweep, st, toast, rxHeat };

@@ -11,7 +11,9 @@ Motor DSP en **Rust → WebAssembly**, interfaz en Canvas. Todo en una sola pant
 ![Rust](https://img.shields.io/badge/Rust-WebAssembly-orange?logo=rust)
 ![Sin dependencias](https://img.shields.io/badge/runtime_deps-0-success)
 
-**▶ [Abrir el simulador](https://juaquicar.github.io/transmision_simulator/)** · 🎬 [Vídeo demo](#-vídeo) · [English summary](#english-summary)
+**▶ [Abrir el simulador](https://juaquicar.github.io/transmision_simulator/)** · 🎬 [Vídeo en YouTube](https://youtu.be/Vk3rJPrXHaI)
+
+Creado por **Juanma Quijada**, ingeniero de telecomunicación. · [English summary](#english-summary)
 
 ![ShannonLab — 64-QAM](docs/screenshot-digital.png)
 
@@ -51,9 +53,10 @@ Cada número que aparece en pantalla se **mide sobre las muestras simuladas**, n
 22 escenarios precargados: Wi-Fi 64-QAM + FEC, satélite DVB-S2 8-PSK con PA saturado, 32-APSK, telefonía PCM G.711, aliasing, móvil Rayleigh, multitrayecto + ecualizador, sin sincronismo vs recuperación, canal adyacente, ruido impulsivo + entrelazado + Viterbi, Huffman vs ASCII, 2-FSK no coherente, 4096-QAM al límite de Shannon, enlace por balance a 2,4 GHz, y seis analógicos (AM, AM sobremodulada, FM broadcast, umbral FM, SSB con CFO, DSB-SC con Costas).
 
 ### Otras utilidades
+- **Interfaz Básica / Avanzada** (tecla `B`): la básica muestra solo lo esencial —mensaje, modulación, FEC, Eb/N0, desvanecimiento, interferencia, constelaciones, BER y texto recibido— con explicaciones en pantalla; la avanzada abre toda la cadena (sincronismo, ecualizador, PA, ADC/DAC, balance de enlace, sonda, ojo, plano de Shannon…).
 - **Barrido BER automático**: recorre Eb/N0 y dibuja los puntos medidos sobre la curva teórica.
 - **Compartir**: la URL codifica todos los parámetros (botón 🔗).
-- **Atajos**: `Espacio` pausa, `S` paso a paso, `R` reinicia estadísticas, `D`/`A` modo digital/analógico, `Esc` cierra la ayuda.
+- **Atajos**: `Espacio` pausa, `S` paso a paso, `R` reinicia estadísticas, `D`/`A` modo digital/analógico, `B` básico/avanzado, `Esc` cierra la ayuda.
 
 | | |
 |---|---|
@@ -62,7 +65,9 @@ Cada número que aparece en pantalla se **mide sobre las muestras simuladas**, n
 
 ## 🎬 Vídeo
 
-Recorrido por la herramienta: ver la [release v1.0.0](https://github.com/juaquicar/transmision_simulator/releases/tag/v1.0.0) (`shannonlab-demo.mp4`).
+[![Vídeo demo de ShannonLab](https://img.youtube.com/vi/Vk3rJPrXHaI/maxresdefault.jpg)](https://youtu.be/Vk3rJPrXHaI)
+
+Recorrido por la herramienta en YouTube: **https://youtu.be/Vk3rJPrXHaI** (también descargable en la [release v1.0.0](https://github.com/juaquicar/transmision_simulator/releases/tag/v1.0.0)).
 
 ## Validación
 

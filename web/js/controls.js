@@ -116,6 +116,9 @@ export const RX_DEFS = [
   { p: "LMS_MU", label: "Paso µ LMS", type: "range", min: 0.002, max: 0.3, log: true, fmt: (v) => fx(v, 3), modes: [DIG], when: (g) => g("RX_EQ") > 0 && !isFsk(g) },
 ];
 
+// parameters shown in the simplified ("Básico") interface
+export const SIMPLE = new Set(["SRC", "TEXT", "MOD", "FEC", "MSG_TYPE", "AN_MOD", "EBN0", "FADING", "MP_ON", "INTERF", "CFO", "RX_EQ", "AN_DET"]);
+
 // ------------------------------------------------------------------ builder
 export class Controls {
   constructor(root, defs, eng, onChange) {
@@ -275,7 +278,7 @@ export class Controls {
     return item;
   }
 
-  refresh(mode) {
+  refresh(mode, simple = false) {
     // visibility: mode + conditional + group headers without visible children
     let lastGrp = null;
     let grpHasVisible = false;
@@ -292,7 +295,8 @@ export class Controls {
         if (!modeOk) { it.el.classList.add("hidden"); lastGrp = null; }
         continue;
       }
-      const vis = modeOk && (!d.when || d.when(this.g));
+      const simpleOk = !simple || SIMPLE.has(d.p);
+      const vis = modeOk && simpleOk && (!d.when || d.when(this.g) || (simple && d.p === "EBN0"));
       it.el.classList.toggle("hidden", !vis);
       if (vis) grpHasVisible = true;
       if (d.labelFn && it.lab) it.lab.textContent = d.labelFn(this.g);

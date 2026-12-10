@@ -196,3 +196,29 @@ kbd { background: var(--bg2); border: 1px solid var(--line2); border-radius: 4px
   footer { grid-template-columns: 1fr 1fr; height: 360px; }
   header { flex-wrap: wrap; padding: 6px; }
 }
+
+/* ---------- basic ("Básico") interface ---------- */
+.ui-switch button.on { background: linear-gradient(90deg, rgba(52, 211, 153, .25), rgba(34, 211, 238, .25)); }
+.hint { display: none; }
+body.simple .hint { display: block; position: absolute; left: 8px; right: 8px; bottom: 6px; z-index: 2; font: 500 11.5px var(--sans); color: #b9c8d8; background: rgba(5, 9, 14, .78); border: 1px solid var(--line2); border-radius: 6px; padding: 4px 8px; pointer-events: none; }
+body.simple .card { position: relative; }
+body.simple #chain { display: none; }
+body.simple { grid-template-rows: 46px minmax(0, 1fr) 190px; }
+body.simple .tx-viz > .card:not(:first-child) { display: none; }
+body.simple .tx-viz { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr); }
+body.simple .col.tx .controls { max-height: 55%; }
+body.simple .card.probe { display: none; }
+body.simple .ch-bottom { grid-template-columns: 1fr; flex: .7; }
+body.simple .rx-viz > .card:nth-child(2) { display: none; }
+body.simple .rx-viz > .card:first-child { grid-column: 1 / -1; }
+body.simple #metrics > *:nth-child(n + 9) { display: none; }
+body.simple .ctl.full.nolabel { grid-template-columns: 1fr; }
+body.ana .hint.dig { display: none; }
+body.simple footer { grid-template-columns: 55fr 45fr; }
+body.simple footer > .card:nth-child(2), body.simple footer > .card:nth-child(4) { display: none; }
+body.simple .ctl { grid-template-columns: 92px 1fr 64px; font-size: 13px; }
+body.simple .ctl.full { grid-template-columns: 92px 1fr; }
+
+.author { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 3px 10px; border: 1px solid var(--line2); border-radius: 999px; font: 600 11px var(--sans); color: #e6edf5; text-decoration: none; margin-left: 6px; white-space: nowrap; background: linear-gradient(90deg, rgba(34, 211, 238, .12), rgba(244, 114, 182, .12)); }
+.author b { font-size: 12.5px !important; letter-spacing: 0 !important; background: linear-gradient(90deg, var(--tx), var(--ch), var(--rx)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+.author:hover { border-color: var(--ch); }

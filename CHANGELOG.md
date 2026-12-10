@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.1.0] — 2026-12-10
+
+### Añadido
+- Interfaz **Básica / Avanzada** (conmutador en la cabecera, tecla `B`); la básica es la predeterminada e incluye explicaciones en pantalla.
+- Autoría visible en la cabecera y en la ayuda; vídeo demo en YouTube.
+
 ## [1.0.0] — 2026-12-10
 
 ### Añadido
