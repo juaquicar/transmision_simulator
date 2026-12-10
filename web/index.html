@@ -30,7 +30,7 @@
     <button id="btnRun" class="btn primary" title="Ejecutar / pausar (espacio)">❚❚ Pausa</button>
     <button id="btnStep" class="btn" title="Un paso (ráfaga)">⏭</button>
     <button id="btnReset" class="btn" title="Reiniciar estadísticas">↺ Stats</button>
-    <label class="speed">Velocidad <input id="speed" type="range" min="1" max="8" value="1"></label>
+    <label class="speed" title="Por debajo de ×1 la simulación va a cámara lenta y el osciloscopio dibuja la onda poco a poco">Velocidad <input id="speed" type="range" min="0" max="100" value="60"><b id="speedVal">×1</b></label>
     <button id="btnSweep" class="btn accent" title="Barrido automático BER vs Eb/N0">📉 Barrido BER</button>
     <button id="btnShare" class="btn" title="Copiar enlace con la configuración">🔗</button>
     <button id="btnHelp" class="btn" title="Ayuda">?</button>

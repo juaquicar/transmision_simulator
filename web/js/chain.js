@@ -14,8 +14,8 @@ export const PROBES_DIG = { 0: "Bits de fuente (tras cod. fuente)", 1: "Bits cod
 export const PROBES_ANA = { 0: "Mensaje m(t) (banda limitada W)", 4: "Señal modulada (salida PA)", 5: "Señal recibida (salida del canal)", 6: "Tras filtro de FI (B_T)", 7: "Mensaje demodulado m̂(t)" };
 
 function blocksDigital(g) {
-  const src = ["Texto", "PRBS-15", "PCM"][g("SRC")];
-  const scode = g("SRC") === 0 ? (g("SRC_CODE") ? "Huffman" : "ASCII-8") : g("SRC") === 2 ? `${g("PCM_BITS")} b/muestra` : "—";
+  const src = ["Texto", "PRBS-15", "PCM", "Imagen", "Clip", "Voz"][g("SRC")];
+  const scode = g("SRC") === 0 ? (g("SRC_CODE") ? "Huffman" : "ASCII-8") : g("SRC") === 2 ? `${g("PCM_BITS")} b/muestra` : g("SRC") === 5 ? "ley µ 8 b" : g("SRC") >= 3 ? "RGB 24 b" : "—";
   const fsk = g("MOD") >= 16;
   const ch = [];
   if (g("FADING")) ch.push(g("FADING") === 1 ? "Rayleigh" : "Rice");

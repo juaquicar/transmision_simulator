@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.2.0] — 2026-12-10
+
+### Añadido
+- Fuentes multimedia: imagen (64×48 RGB), clip (8 fotogramas 40×30) y nota de voz (2,5 s, 8 kHz ley µ), desde archivo, cámara/micrófono o ejemplo integrado; reconstrucción progresiva en el receptor con PSNR/SNR.
+- Cámara lenta (hasta ×0,01) con barrido tipo osciloscopio.
+
 ## [1.1.0] — 2026-12-10
 
 ### Añadido

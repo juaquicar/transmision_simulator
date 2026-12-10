@@ -23,7 +23,8 @@ export const MSG_NAMES = ["Tono", "Dos tonos", "Voz sintética", "Cuadrada", "Di
 // ------------------------------------------------------------------ definitions
 export const TX_DEFS = [
   { grp: "Fuente de información", modes: [DIG] },
-  { p: "SRC", label: "Fuente", type: "chips", full: true, opts: [[0, "Texto"], [1, "PRBS-15"], [2, "PCM (muestreo + cuantif.)"]], modes: [DIG] },
+  { p: "SRC", label: "Fuente", type: "chips", full: true, opts: [[0, "Texto"], [3, "🖼 Imagen"], [4, "🎞 Clip"], [5, "🎙 Nota de voz"], [1, "PRBS-15"], [2, "PCM"]], modes: [DIG] },
+  { p: "MEDIA", label: "Contenido", type: "slot", id: "mediaSlot", full: true, modes: [DIG], when: (g) => g("SRC") >= 3 },
   { p: "TEXT", label: "Mensaje", type: "text", full: true, modes: [DIG], when: (g) => g("SRC") === 0 },
   { p: "SRC_CODE", label: "Cod. fuente", type: "chips", full: true, opts: [[0, "ASCII 8 bits"], [1, "Huffman (entropía)"]], modes: [DIG], when: (g) => g("SRC") === 0 },
   { p: "MSG_TYPE", label: "Señal", type: "select", opts: MSG_NAMES.map((n, i) => [i, n]), modes: [DIG], when: (g) => g("SRC") === 2 },
@@ -117,7 +118,7 @@ export const RX_DEFS = [
 ];
 
 // parameters shown in the simplified ("Básico") interface
-export const SIMPLE = new Set(["SRC", "TEXT", "MOD", "FEC", "MSG_TYPE", "AN_MOD", "EBN0", "FADING", "MP_ON", "INTERF", "CFO", "RX_EQ", "AN_DET"]);
+export const SIMPLE = new Set(["SRC", "TEXT", "MEDIA", "MOD", "FEC", "MSG_TYPE", "AN_MOD", "EBN0", "FADING", "MP_ON", "INTERF", "CFO", "RX_EQ", "AN_DET"]);
 
 // ------------------------------------------------------------------ builder
 export class Controls {
@@ -213,6 +214,14 @@ export class Controls {
         el.appendChild(s);
         if (!d.full) el.appendChild(document.createElement("span"));
         item.update = () => { s.value = this.g(d.p); };
+        break;
+      }
+      case "slot": {
+        const box = document.createElement("div");
+        box.id = d.id;
+        box.className = "slot";
+        el.appendChild(box);
+        item.update = () => {};
         break;
       }
       case "text": {

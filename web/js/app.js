@@ -6,6 +6,7 @@ import { Chain, PROBES_DIG, PROBES_ANA } from "./chain.js";
 import { PRESETS } from "./presets.js";
 import * as P from "./plots.js";
 import { si, db, fx, sciHtml } from "./format.js";
+import { Media, KIND, drawMedia, psnr, playVoice, mulawDec, CLIP } from "./media.js";
 
 const $ = (id) => document.getElementById(id);
 const eng = await Engine.load("shannonlab.wasm");
@@ -37,6 +38,7 @@ window.__mode = 0;
 // ------------------------------------------------------------------ UI build
 const onChange = (p, live) => {
   if (p === "TEXT") text = $("txText").value || " ";
+  if (p === "SRC") syncPayload();
   refreshAll();
   if (!st.running && !live) stepOnce();
 };
@@ -62,6 +64,37 @@ const rxHeat = new P.RxConst(cv.rxConst);
 const eyeR = new P.Eye(cv.eye);
 const chain = new Chain($("chainSvg"), (id) => { eng.set("PROBE", id); eng.apply(); refreshAll(); if (!st.running) stepOnce(); });
 
+// multimedia sources (image / clip / voice note)
+const media = new Media(eng, () => { renderSlot(true); if (!st.running) stepOnce(); });
+function syncPayload() {
+  const src = g("SRC");
+  if (src >= 3) media.sync(src);
+  else if (src === 0) eng.setText(text);
+}
+function renderSlot(force) {
+  const box = $("mediaSlot");
+  if (!box) return;
+  const src = g("SRC"), kind = KIND[src];
+  if (!kind) return;
+  const inf = media.info(kind);
+  const key = kind + inf.name + media.busy;
+  if (!force && box.__k === key) return;
+  box.__k = key;
+  const live = kind === "voice" ? "🎙 Grabar 2,5 s" : kind === "image" ? "📷 Foto" : "📷 Grabar clip";
+  const accept = kind === "image" ? "image/*" : kind === "clip" ? "video/*" : "audio/*";
+  box.innerHTML = `<div class="media-row"><button class="btn" data-a="file">📁 Archivo</button><button class="btn" data-a="live">${live}</button><button class="btn" data-a="sample">↺ Ejemplo</button>${kind === "voice" ? '<button class="btn" data-a="play">🔊 Escuchar</button>' : ""}<input type="file" accept="${accept}" hidden></div>
+    <div class="media-info">${media.busy ? `<b class="busy">${media.busy}</b>` : esc(inf.name)} · ${inf.fmt} · <b>${si(inf.bits, "bit")}</b> sin comprimir</div>`;
+  const inp = box.querySelector("input");
+  inp.onchange = () => { if (inp.files[0]) media.fromFile(kind, inp.files[0], src); };
+  box.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === "file") inp.click();
+    else if (a === "live") (kind === "voice" ? media.recordVoice(src) : media.fromCamera(kind, src));
+    else if (a === "sample") media.reset(kind, src);
+    else if (a === "play") { ensureAudio(); playVoice(st.audio, media.items.voice.mu); }
+  }));
+}
+
 // presets
 const presetSel = $("preset");
 PRESETS.forEach((pr, i) => { const o = document.createElement("option"); o.value = i; o.textContent = pr.name; presetSel.appendChild(o); });
@@ -73,6 +106,7 @@ function applyPreset(pr, keepText) {
   for (const k in pr.p) eng.set(k, pr.p[k]);
   eng.apply();
   if (!keepText) { text = DEFAULT_TEXT; txC.setText(text); eng.setText(text); }
+  if (g("SRC") >= 3) media.sync(g("SRC"));
   rxHeat.reset();
   toast(pr.name);
   refreshAll();
@@ -108,7 +142,13 @@ function setRunning(r) {
 }
 $("btnStep").onclick = () => { setRunning(false); stepOnce(); };
 $("btnReset").onclick = () => { eng.resetStats(); st.berPts.clear(); st.sweepPts = []; st.anaPts = []; rxHeat.reset(); toast("Estadísticas reiniciadas"); };
-$("speed").oninput = (e) => (st.speed = +e.target.value);
+// speed: 0..60 → slow motion ×0.01…×1 (logarithmic), 60..100 → ×1…×8 bursts per frame
+function speedOf(v) { return v <= 60 ? Math.pow(10, -2 + (2 * v) / 60) : Math.round(1 + ((v - 60) / 40) * 7); }
+$("speed").oninput = (e) => {
+  st.speed = speedOf(+e.target.value);
+  st.acc = 1;
+  $("speedVal").textContent = st.speed >= 1 ? `×${st.speed}` : st.speed >= 0.1 ? `×${st.speed.toFixed(2)}` : `×${st.speed.toFixed(3)}`;
+};
 $("btnHelp").onclick = () => $("help").classList.remove("hidden");
 $("helpClose").onclick = () => $("help").classList.add("hidden");
 $("help").onclick = (e) => { if (e.target.id === "help") $("help").classList.add("hidden"); };
@@ -148,6 +188,7 @@ try {
     for (const k in o.p || {}) eng.params[+k] = o.p[k];
     if (o.t) { text = o.t; txC.setText(text); eng.setText(text); }
     eng.apply();
+    if (g("SRC") >= 3) media.sync(g("SRC"));
   }
 } catch (e) { console.warn(e); }
 
@@ -159,10 +200,12 @@ function refreshAll() {
   const simple = st.simple;
   document.body.classList.toggle("simple", simple);
   document.body.classList.toggle("ana", m === 1);
+  document.body.classList.toggle("media", m === 0 && g("SRC") >= 3);
   document.querySelectorAll("#uiSwitch button").forEach((b) => b.classList.toggle("on", (b.dataset.ui === "simple") === simple));
   txC.refresh(m, simple);
   chC.refresh(m, simple);
   rxC.refresh(m, simple);
+  renderSlot();
   const pr = g("PROBE");
   $("probeName").textContent = (m ? PROBES_ANA : PROBES_DIG)[pr] || "—";
   // signature for BER point store
@@ -189,7 +232,7 @@ function collect() {
       let pt = st.berPts.get(x);
       if (!pt) { pt = { x, raw: { e: 0, n: 0 }, post: { e: 0, n: 0 } }; st.berPts.set(x, pt); }
       pt.raw.e += err - st.last.err; pt.raw.n += bits - st.last.bits;
-      if (g("FEC") > 0 || g("SRC") === 0) { pt.post.e += perr - st.last.perr; pt.post.n += pbits - st.last.pbits; }
+      if (g("FEC") > 0 || g("SRC") === 0 || g("SRC") >= 3) { pt.post.e += perr - st.last.perr; pt.post.n += pbits - st.last.pbits; }
     }
     st.last = { err, bits, perr, pbits };
   } else if (!st.sweep) {
@@ -242,7 +285,7 @@ function sweepTick() {
         const x = s.x, pp = eng.m("POST_BITS") > 0 ? eng.m("POST_ERR") / eng.m("POST_BITS") : NaN;
         st.sweepPts.push({ x, ber: val });
         const pt = { x, raw: { e: eng.m("ERR"), n: eng.m("BITS") }, post: { e: eng.m("POST_ERR"), n: eng.m("POST_BITS") } };
-        if (!(g("FEC") > 0 || g("SRC") === 0)) pt.post.n = 0;
+        if (!(g("FEC") > 0 || g("SRC") === 0 || g("SRC") >= 3)) pt.post.n = 0;
         st.berPts.set(x, pt);
         s.x += 1;
         if (s.x > 26 || (val === 0 && (!isFinite(pp) || pp === 0))) { stopSweep(); toast("Barrido BER completado"); return; }
@@ -355,6 +398,10 @@ function render() {
       n,
     }));
     P.drawSourceText(cv.source, { items, entropy: M("ENTROPY"), avgLen: M("AVG_LEN"), huff });
+  } else if (g("SRC") >= 3) {
+    const kind = KIND[g("SRC")], inf = media.info(kind);
+    $("srcTitle").textContent = `${kind === "image" ? "Imagen" : kind === "clip" ? "Clip" : "Nota de voz"} original · ${si(inf.bytes, "B")} = ${si(inf.bits, "bit")}`;
+    drawMedia(cv.source, kind, media.items[kind], media.bytes(kind), { title: inf.fmt, color: P.C.tx });
   } else if (g("SRC") === 1) {
     $("srcTitle").textContent = "PRBS-15 (x¹⁵+x¹⁴+1)";
     P.drawBitGrid(cv.source, eng.out("MSG_REF").slice(0, 1024), null, "secuencia pseudoaleatoria");
@@ -370,7 +417,7 @@ function render() {
   $("bbInfo").textContent = analog ? "s̃(t) = sI + j·sQ" : `PAPR ${fx(M("PAPR"), 1)} dB · ${M("SPS")} muestras/símb.`;
 
   // ---------- scope
-  P.drawScope(cv.scope, { tx: eng.out("TX_WAVE"), rx: eng.out("RX_WAVE"), bits: analog ? null : eng.out("TX_BITS"), k, analog, sps: analog ? 0 : M("SPS") });
+  P.drawScope(cv.scope, { tx: eng.out("TX_WAVE"), rx: eng.out("RX_WAVE"), bits: analog ? null : eng.out("TX_BITS"), k, analog, sps: analog ? 0 : M("SPS"), reveal: st.running && st.speed < 1 && !st.sweep ? st.reveal ?? 1 : 1 });
   $("scopeInfo").textContent = analog ? "· ventana 6 ms · portadora a escala (fc real " + si(g("FC"), "Hz") + ")" : `· 16 símbolos · portadora a escala ×${M("IF_VIS")} ciclos/símbolo (fc real ${si(g("FC"), "Hz")})`;
 
   // ---------- spectrum
@@ -522,6 +569,30 @@ function renderOutput(analog, fsk) {
     const ok = eng.m("CHAR_ERR") === 0;
     html = `<span class="${ok ? "ok" : "bad"}">${ok ? "✔" : "✘"}</span> ` + html;
     if (out.__h !== html) { out.innerHTML = html; out.__h = html; }
+  } else if (src >= 3) {
+    card.classList.add("plot");
+    const kind = KIND[src], ref = media.bytes(kind);
+    const rx = Uint8Array.from(eng.out("RX_TEXT"));
+    const be = eng.m("CHAR_ERR");
+    let q;
+    if (kind === "voice") {
+      let se = 0, sx = 0;
+      for (let i = 0; i < ref.length; i++) { const a = mulawDec(ref[i]), b = mulawDec(rx[i] ?? 0xff); se += (a - b) ** 2; sx += a * a; }
+      q = se === 0 ? "SNR ∞" : `SNR ${fx(10 * Math.log10(sx / se), 1)} dB`;
+    } else { const v = psnr(ref, rx); q = isFinite(v) ? `PSNR ${fx(v, 1)} dB` : "PSNR ∞ (idéntica)"; }
+    $("outTitle").textContent = `Destino: ${kind === "image" ? "imagen" : kind === "clip" ? "clip" : "nota de voz"} recibida · ${si(be, "", 3)} bytes erróneos · ${q}`;
+    const html = kind === "voice" ? `<div class="audio-btns"><button class="btn" data-a="rx">🔊 Recibida</button><button class="btn" data-a="tx">🔊 Original</button></div>` : "";
+    if (out.__h !== html) {
+      out.innerHTML = html; out.__h = html;
+      out.querySelectorAll("button").forEach((b) => (b.onclick = () => {
+        ensureAudio();
+        const mu = b.dataset.a === "tx" ? media.items.voice.mu : Uint8Array.from(eng.out("RX_TEXT")).slice(0, media.items.voice.mu.length);
+        st.voicePlay = playVoice(st.audio, mu);
+      }));
+    }
+    let playPos = null;
+    if (st.voicePlay && st.audio) { const u = (st.audio.currentTime - st.voicePlay.t0) / st.voicePlay.dur; if (u >= 0 && u <= 1) playPos = u; }
+    drawMedia(cv.out, kind, media.items[kind], rx, { color: P.C.rx, title: be === 0 ? "✔ recibida sin errores" : "píxeles / muestras dañados por el canal", titleColor: be === 0 ? P.C.ok : P.C.warn, playPos });
   } else if (src === 1) {
     card.classList.add("plot");
     $("outTitle").textContent = "Destino: PRBS-15 decodificada (mapa de errores)";
@@ -555,7 +626,7 @@ function renderMetrics(analog, fsk) {
     h += met("MER medido", fsk ? "—" : fx(M("MER"), 1) + "<small> dB</small>", "hl");
     h += met("EVM rms", fsk ? "—" : fx(M("EVM"), 2) + "<small> %</small>");
     h += met("BER bruta", sciHtml(ber), bcls + " hl");
-    h += met("BER tras decod.", g("FEC") || g("SRC") === 0 ? sciHtml(post) : "—", g("FEC") || g("SRC") === 0 ? pcls : "");
+    { const pk = g("FEC") || g("SRC") === 0 || g("SRC") >= 3; h += met("BER tras decod.", pk ? sciHtml(post) : "—", pk ? pcls : ""); }
     h += met("BER teórica", sciHtml(M("BER_TH")));
     h += met("Errores / bits", `${si(M("ERR"), "", 3)}<small>/${si(M("BITS"), "", 3)}</small>`);
     h += met("SER", sciHtml(M("SER")));
@@ -590,7 +661,12 @@ function renderTiles(analog) {
   let h = "";
   if (!analog) {
     const src = g("SRC");
-    if (src === 0) {
+    if (src >= 3) {
+      const bits = M("MSG_BITS");
+      h += tile("Entropía H(X)", fx(M("ENTROPY"), 3) + "<small> bit/byte</small>");
+      h += tile("Compresión ideal", fx(8 / Math.max(0.01, M("ENTROPY")), 2) + "<small> : 1</small>", "sh");
+      h += tile("Tiempo de envío", fx(bits / Math.max(1, M("RB_NET")), bits / M("RB_NET") < 1 ? 3 : 2) + "<small> s</small>");
+    } else if (src === 0) {
       h += tile("Entropía H(X)", fx(M("ENTROPY"), 3) + "<small> bit/car</small>");
       h += tile("Longitud media L̄", fx(M("AVG_LEN"), 3) + "<small> bit/car</small>");
       h += tile("Eficiencia fuente", fx((100 * M("ENTROPY")) / M("AVG_LEN"), 1) + "<small> %</small>");
@@ -650,7 +726,20 @@ function loop(t) {
         n++;
       }
       render();
+    } else if (st.speed < 1) {
+      // slow motion: one burst every 1/speed display frames, scope beam sweeps meanwhile
+      st.acc = (st.acc ?? 1) + st.speed;
+      if (st.acc >= 1) {
+        st.acc -= 1;
+        eng.step(1);
+        collect();
+        st.revealT0 = t;
+        st.revealDur = Math.max(200, (1000 / 60 / st.speed) * 0.9);
+      }
+      st.reveal = Math.min(1, (t - (st.revealT0 ?? 0)) / (st.revealDur || 1));
+      render();
     } else {
+      st.reveal = 1;
       eng.step(st.speed);
       collect();
       render();
@@ -666,4 +755,4 @@ stepOnce();
 requestAnimationFrame(loop);
 
 // expose for automation (video recording / debugging)
-window.shannon = { setUi, eng, applyPreset, PRESETS, setMode, refreshAll, setRunning, startSweep, st, toast, rxHeat };
+window.shannon = { media, setUi, eng, applyPreset, PRESETS, setMode, refreshAll, setRunning, startSweep, st, toast, rxHeat };

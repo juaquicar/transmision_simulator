@@ -36,8 +36,8 @@ export class Engine {
     if (!len) return new Float32Array(0);
     return new Float32Array(this.mem, this.x.sl_out_ptr(id), len).slice();
   }
-  setText(str) {
-    const bytes = new TextEncoder().encode(str);
+  setText(str) { this.setBytes(new TextEncoder().encode(str)); }
+  setBytes(bytes) {
     const ptr = this.x.sl_text_alloc(bytes.length);
     new Uint8Array(this.mem, ptr, bytes.length).set(bytes);
     this.x.sl_text_commit();

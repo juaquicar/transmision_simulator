@@ -113,8 +113,17 @@ export function drawScope(cv, s) {
     c.strokeStyle = C.axis; c.strokeRect(m.l + 0.5, y0 + 0.5, cv.w - m.l - m.r, h);
     const xs = new Float32Array(n), ys = new Float32Array(n);
     for (let i = 0; i < n; i++) { xs[i] = m.l + (i / (n - 1)) * (cv.w - m.l - m.r); ys[i] = Y(sig[i]); }
+    const nv = Math.max(2, Math.ceil(n * (s.reveal ?? 1)));
     c.save(); c.beginPath(); c.rect(m.l, y0, cv.w - m.l - m.r, h); c.clip();
-    line(c, xs, ys, color, 1.25, 8, 0.95);
+    line(c, nv < n ? xs.subarray(0, nv) : xs, nv < n ? ys.subarray(0, nv) : ys, color, 1.25, 8, 0.95);
+    if (nv < n) {
+      // oscilloscope beam: bright dot at the tip of the trace
+      const xb = xs[nv - 1], yb = ys[nv - 1];
+      c.fillStyle = "#fff"; c.shadowColor = color; c.shadowBlur = 14;
+      c.beginPath(); c.arc(xb, yb, 3, 0, 7); c.fill();
+      c.shadowBlur = 0; c.strokeStyle = "rgba(255,255,255,.12)";
+      c.beginPath(); c.moveTo(xb + 0.5, y0); c.lineTo(xb + 0.5, y0 + h); c.stroke();
+    }
     c.restore();
     label(c, name, 4, y0 + 12, color, "left", "700 10px Inter");
   };
@@ -132,7 +141,7 @@ export function drawScope(cv, s) {
       c.strokeStyle = "rgba(251,191,36,.18)"; c.setLineDash([2, 3]);
       c.beginPath(); c.moveTo(x, m.t); c.lineTo(x, cv.h - m.b); c.stroke();
       c.setLineDash([]);
-      if (j < nsym && bits && k <= 8) {
+      if (j < nsym && bits && k <= 8 && (j + 0.5) / nsym <= (s.reveal ?? 1)) {
         let b = "";
         for (let q = 0; q < k; q++) b += bits[j * k + q] ?? "";
         c.fillStyle = "rgba(251,191,36,.85)";

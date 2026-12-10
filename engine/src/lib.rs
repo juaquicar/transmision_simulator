@@ -348,7 +348,9 @@ impl Sim {
                 }
             }
             1 => prbs15(2048),
-            _ => self.build_pcm(),
+            2 => self.build_pcm(),
+            // image / clip / voice note: raw uncompressed bytes prepared by the UI
+            _ => bytes_to_bits(&self.text),
         };
         if self.msg_bits.is_empty() {
             self.msg_bits = vec![0; 8];
@@ -375,7 +377,7 @@ impl Sim {
         }
         self.out[O_TX_CONST] = tc;
         // source statistics
-        let ent = if src == 0 {
+        let ent = if src == 0 || src >= 3 {
             entropy_bytes(&self.text)
         } else {
             0.0
@@ -384,6 +386,7 @@ impl Sim {
         self.m[M_AVG_LEN] = match (&self.huff, src) {
             (Some(h), _) => h.avg_len,
             (None, 0) => 8.0,
+            (None, s) if s >= 3 => 8.0,
             _ => 0.0,
         };
         self.m[M_MSG_BITS] = self.msg_bits.len() as f64;
@@ -1662,7 +1665,7 @@ impl Sim {
         self.out[O_ERRMAP] = emap;
         self.out[O_MSG_REF] = self.msg_bits.iter().take(4096).map(|&b| b as f32).collect();
         match self.p[SRC] as i32 {
-            0 => {
+            s if s == 0 || s >= 3 => {
                 let bytes = if let Some(h) = &self.huff {
                     h.decode(&dec, self.text.len())
                 } else {

@@ -37,7 +37,7 @@ Cada número que aparece en pantalla se **mide sobre las muestras simuladas**, n
 ### Modo digital
 | Bloque | Opciones |
 |---|---|
-| Fuente | Texto libre (UTF-8), PRBS-15, **PCM** (muestreo + cuantificación uniforme o **ley µ**, reconstrucción sinc, demostración de **aliasing**) |
+| Fuente | Texto libre (UTF-8), **🖼 imagen**, **🎞 clip de vídeo** y **🎙 nota de voz** (desde archivo, cámara o micrófono; enviados sin comprimir para ver/oír cada error de bit), PRBS-15, **PCM** (muestreo + cuantificación uniforme o **ley µ**, reconstrucción sinc, demostración de **aliasing**) |
 | Codificación de fuente | ASCII 8 bits, **Huffman** (entropía H(X), longitud media L̄, eficiencia) |
 | Codificación de canal | Sin FEC, Repetición (3,1), **Hamming (7,4)**, **Convolucional K=7 (171,133) r=½ + Viterbi**; entrelazador de bloque |
 | Modulaciones | **OOK, 4-ASK, 8-ASK, BPSK, QPSK, 8-PSK, 16-PSK, 16/32/64/128/256/1024/4096-QAM** (incluidas QAM en cruz), **16/32-APSK** (DVB-S2), **2/4/8-FSK** (CPFSK, índice h ajustable), mapeo Gray, PSK diferencial |
@@ -53,6 +53,7 @@ Cada número que aparece en pantalla se **mide sobre las muestras simuladas**, n
 22 escenarios precargados: Wi-Fi 64-QAM + FEC, satélite DVB-S2 8-PSK con PA saturado, 32-APSK, telefonía PCM G.711, aliasing, móvil Rayleigh, multitrayecto + ecualizador, sin sincronismo vs recuperación, canal adyacente, ruido impulsivo + entrelazado + Viterbi, Huffman vs ASCII, 2-FSK no coherente, 4096-QAM al límite de Shannon, enlace por balance a 2,4 GHz, y seis analógicos (AM, AM sobremodulada, FM broadcast, umbral FM, SSB con CFO, DSB-SC con Costas).
 
 ### Otras utilidades
+- **Cámara lenta**: el control de velocidad baja hasta ×0,01; el osciloscopio dibuja la onda poco a poco como un haz.
 - **Interfaz Básica / Avanzada** (tecla `B`): la básica muestra solo lo esencial —mensaje, modulación, FEC, Eb/N0, desvanecimiento, interferencia, constelaciones, BER y texto recibido— con explicaciones en pantalla; la avanzada abre toda la cadena (sincronismo, ecualizador, PA, ADC/DAC, balance de enlace, sonda, ojo, plano de Shannon…).
 - **Barrido BER automático**: recorre Eb/N0 y dibuja los puntos medidos sobre la curva teórica.
 - **Compartir**: la URL codifica todos los parámetros (botón 🔗).

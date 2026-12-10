@@ -222,3 +222,17 @@ body.simple .ctl.full { grid-template-columns: 92px 1fr; }
 .author { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 3px 10px; border: 1px solid var(--line2); border-radius: 999px; font: 600 11px var(--sans); color: #e6edf5; text-decoration: none; margin-left: 6px; white-space: nowrap; background: linear-gradient(90deg, rgba(34, 211, 238, .12), rgba(244, 114, 182, .12)); }
 .author b { font-size: 12.5px !important; letter-spacing: 0 !important; background: linear-gradient(90deg, var(--tx), var(--ch), var(--rx)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
 .author:hover { border-color: var(--ch); }
+
+/* ---------- multimedia source ---------- */
+.slot { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.media-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.media-row .btn { padding: 3px 8px; font-size: 11px; }
+.media-info { font: 10.5px var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.media-info b { color: #e6edf5; }
+.media-info .busy { color: var(--warn, #fbbf24); }
+body.simple.media .tx-viz { grid-template-columns: 1fr 1fr; }
+body.simple.media .tx-viz > .card:nth-child(2) { display: flex; }
+body.media .rx-viz { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+body.media.simple .rx-viz { grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr) auto; }
+
+#speedVal { font: 600 11px var(--mono); color: #e6edf5; min-width: 44px; display: inline-block; text-align: right; }
