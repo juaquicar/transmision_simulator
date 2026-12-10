@@ -7,6 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Añadido
 - Fuentes multimedia: imagen (64×48 RGB), clip (8 fotogramas 40×30) y nota de voz (2,5 s, 8 kHz ley µ), desde archivo, cámara/micrófono o ejemplo integrado; reconstrucción progresiva en el receptor con PSNR/SNR.
 - Cámara lenta (hasta ×0,01) con barrido tipo osciloscopio.
+- 21 escenarios de sistemas reales (GSM, 4G LTE, 5G NR FR1/mmWave, NB-IoT, Wi-Fi 6/7, BLE, Zigbee, NFC, Starlink, GEO Ka, espacio profundo, DVB-T2, backhaul, ADS-B, radio aeronáutica/marítima/HF) agrupados por categorías.
 
 ## [1.1.0] — 2026-12-10
 

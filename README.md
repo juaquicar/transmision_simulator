@@ -49,8 +49,15 @@ Cada número que aparece en pantalla se **mide sobre las muestras simuladas**, n
 ### Modo analógico
 **AM** (índice µ, sobremodulación), **DSB-SC**, **SSB-USB/LSB** (transformada de Hilbert), **FM** (desviación, regla de Carson, efecto umbral) y **PM**. Detección por envolvente o coherente con **PLL / lazo de Costas**, filtro FI, SNR de salida medida frente a la teórica con figura de mérito, y **audio** de la señal demodulada (voz sintética, tonos, cuadrada, diente de sierra).
 
-### Escenarios didácticos
-22 escenarios precargados: Wi-Fi 64-QAM + FEC, satélite DVB-S2 8-PSK con PA saturado, 32-APSK, telefonía PCM G.711, aliasing, móvil Rayleigh, multitrayecto + ecualizador, sin sincronismo vs recuperación, canal adyacente, ruido impulsivo + entrelazado + Viterbi, Huffman vs ASCII, 2-FSK no coherente, 4096-QAM al límite de Shannon, enlace por balance a 2,4 GHz, y seis analógicos (AM, AM sobremodulada, FM broadcast, umbral FM, SSB con CFO, DSB-SC con Costas).
+### Escenarios (43)
+- **🎓 Didácticos**: Wi-Fi 64-QAM + FEC, DVB-S2 con PA saturado, 32-APSK, PCM G.711, aliasing, Rayleigh, multitrayecto + ecualizador, sin sincronismo vs recuperación, canal adyacente, ruido impulsivo + Viterbi, Huffman, 2-FSK, 4096-QAM, balance de enlace y seis analógicos.
+- **📱 Móvil (2G → 5G)**: GSM 900, 4G LTE urbano y borde de celda, 5G NR FR1 256-QAM, 5G mmWave 28 GHz, 5G en tren a 300 km/h, NB-IoT.
+- **📶 Wi-Fi y corto alcance**: Wi-Fi 6 (1024-QAM), Wi-Fi 7 (4096-QAM), Bluetooth LE con interferencia Wi-Fi, Zigbee, NFC/RFID.
+- **🛰 Satélite y espacio**: Starlink LEO Ku, GEO Ka con lluvia, espacio profundo tipo Voyager.
+- **📡 Difusión y radioenlaces**: DVB-T2 con eco SFN, backhaul 4096-QAM a 18 GHz, ADS-B.
+- **📻 Analógico real**: VHF aeronáutica AM, VHF marítima FM, HF SSB de radioaficionado.
+
+> Los sistemas OFDM (LTE, 5G NR, Wi-Fi, DVB-T2) se modelan como el enlace de una subportadora equivalente: misma modulación, banda, Doppler, codificación y balance de enlace, sin la capa OFDM.
 
 ### Otras utilidades
 - **Cámara lenta**: el control de velocidad baja hasta ×0,01; el osciloscopio dibuja la onda poco a poco como un haz.

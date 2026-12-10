@@ -97,7 +97,17 @@ function renderSlot(force) {
 
 // presets
 const presetSel = $("preset");
-PRESETS.forEach((pr, i) => { const o = document.createElement("option"); o.value = i; o.textContent = pr.name; presetSel.appendChild(o); });
+{
+  const groups = new Map();
+  PRESETS.forEach((pr, i) => {
+    const o = document.createElement("option"); o.value = i; o.textContent = pr.name;
+    if (!pr.p) { presetSel.appendChild(o); return; }
+    const gname = pr.grp || "🎓 Didácticos (teoría)";
+    if (!groups.has(gname)) { const og = document.createElement("optgroup"); og.label = gname; groups.set(gname, og); }
+    groups.get(gname).appendChild(o);
+  });
+  for (const og of groups.values()) presetSel.appendChild(og);
+}
 presetSel.onchange = () => { applyPreset(PRESETS[+presetSel.value]); };
 function applyPreset(pr, keepText) {
   if (!pr || !pr.p) return;
