@@ -11,7 +11,7 @@ Motor DSP en **Rust → WebAssembly**, interfaz en Canvas. Todo en una sola pant
 ![Rust](https://img.shields.io/badge/Rust-WebAssembly-orange?logo=rust)
 ![Sin dependencias](https://img.shields.io/badge/runtime_deps-0-success)
 
-**▶ [Abrir el simulador](https://juaquicar.github.io/transmision_simulator/)** · 🎬 [Vídeo en YouTube](https://youtu.be/hn8MRDLeYmY)
+**▶ [Abrir el simulador](https://juaquicar.github.io/transmision_simulator/)** · 🎬 [Vídeo en YouTube](https://youtu.be/ZxTTAcqdZ5k)
 
 Creado por **Juanma Quijada**, ingeniero de telecomunicación. · [English summary](#english-summary)
 
@@ -73,9 +73,9 @@ Cada número que aparece en pantalla se **mide sobre las muestras simuladas**, n
 
 ## 🎬 Vídeo
 
-[![Vídeo demo de ShannonLab](https://img.youtube.com/vi/hn8MRDLeYmY/maxresdefault.jpg)](https://youtu.be/hn8MRDLeYmY)
+[![Vídeo demo de ShannonLab](https://img.youtube.com/vi/ZxTTAcqdZ5k/maxresdefault.jpg)](https://youtu.be/ZxTTAcqdZ5k)
 
-Recorrido por la herramienta en YouTube: **https://youtu.be/hn8MRDLeYmY** (también descargable en la [release v1.0.0](https://github.com/juaquicar/transmision_simulator/releases/tag/v1.0.0)).
+Recorrido por la herramienta en YouTube: **https://youtu.be/ZxTTAcqdZ5k** (también descargable en la [release v1.0.0](https://github.com/juaquicar/transmision_simulator/releases/tag/v1.0.0)).
 
 ## Validación
 
