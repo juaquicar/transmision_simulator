@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShannonLab — Simulador de sistemas de telecomunicación (Rust + WebAssembly)</title>
+<meta name="description" content="Simulador visual extremo a extremo de un sistema de telecomunicación analógico y digital: transmisor, canal y receptor parametrizables, constelaciones, diagrama de ojo, espectro, BER, Shannon. Rust + WebAssembly. AGPL-3.0.">
+<meta property="og:title" content="ShannonLab — Telecom system simulator">
+<meta property="og:description" content="End-to-end analog & digital communication system simulator in Rust + WebAssembly">
+<meta property="og:image" content="docs/screenshot.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" class="logo"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path d="M3 20 Q8 4 13 20 T23 20 T33 20 T38 14" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="18" fill="none" stroke="#1b2a3b" stroke-width="1.5"/></svg>
+    <div><b>Shannon<span>Lab</span></b><small>Simulador de sistemas de telecomunicación · Rust ⚙ WebAssembly</small></div>
+  </div>
+  <div class="mode-switch" id="modeSwitch">
+    <button data-mode="0" class="on">DIGITAL</button><button data-mode="1">ANALÓGICO</button>
+  </div>
+  <div class="hdr-ctl">
+    <label>Escenario <select id="preset"></select></label>
+    <button id="btnRun" class="btn primary" title="Ejecutar / pausar (espacio)">❚❚ Pausa</button>
+    <button id="btnStep" class="btn" title="Un paso (ráfaga)">⏭</button>
+    <button id="btnReset" class="btn" title="Reiniciar estadísticas">↺ Stats</button>
+    <label class="speed">Velocidad <input id="speed" type="range" min="1" max="8" value="1"></label>
+    <button id="btnSweep" class="btn accent" title="Barrido automático BER vs Eb/N0">📉 Barrido BER</button>
+    <button id="btnShare" class="btn" title="Copiar enlace con la configuración">🔗</button>
+    <button id="btnHelp" class="btn" title="Ayuda">?</button>
+    <a class="btn gh" href="https://github.com/juaquicar/transmision_simulator" target="_blank" rel="noopener">★ GitHub</a>
+  </div>
+</header>
+
+<section id="chain"><svg id="chainSvg"></svg></section>
+
+<main>
+  <!-- ======================= TRANSMITTER ======================= -->
+  <section class="col tx">
+    <div class="col-head"><span class="tag tx">TX</span> Transmisor <span class="kpi" id="txKpi"></span></div>
+    <div class="controls" id="txControls"></div>
+    <div class="viz tx-viz">
+      <div class="card"><div class="card-h">Constelación transmitida <span id="txConstInfo" class="dim"></span></div><canvas id="cvTxConst"></canvas></div>
+      <div class="card"><div class="card-h" id="srcTitle">Fuente → bits</div><canvas id="cvSource"></canvas></div>
+      <div class="card wide"><div class="card-h">Banda base I/Q tras conformador <span class="dim" id="bbInfo"></span></div><canvas id="cvTxBB"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ======================= CHANNEL ======================= -->
+  <section class="col ch">
+    <div class="col-head"><span class="tag ch">CANAL</span> Medio de transmisión <span class="kpi" id="chKpi"></span></div>
+    <div class="card scope"><div class="card-h">Osciloscopio paso banda · <span class="c-tx">TX</span> vs <span class="c-rx">RX</span> <span class="dim" id="scopeInfo"></span></div><canvas id="cvScope"></canvas></div>
+    <div class="card spec"><div class="card-h">Analizador de espectro <span class="dim" id="specInfo"></span></div><canvas id="cvSpec"></canvas></div>
+    <div class="ch-bottom">
+      <div class="controls" id="chControls"></div>
+      <div class="card probe"><div class="card-h">🔍 Sonda: <b id="probeName"></b> <span class="dim">(pulsa los puntos del diagrama)</span></div><canvas id="cvProbe"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ======================= RECEIVER ======================= -->
+  <section class="col rx">
+    <div class="col-head"><span class="tag rx">RX</span> Receptor <span class="kpi" id="rxKpi"></span></div>
+    <div class="controls" id="rxControls"></div>
+    <div class="viz rx-viz">
+      <div class="card"><div class="card-h">Constelación recibida <span id="rxConstInfo" class="dim"></span></div><canvas id="cvRxConst"></canvas></div>
+      <div class="card"><div class="card-h" id="eyeTitle">Diagrama de ojo</div><canvas id="cvEye"></canvas></div>
+      <div class="card wide out"><div class="card-h" id="outTitle">Destino: mensaje recibido</div><div id="rxOut"></div><canvas id="cvOut"></canvas></div>
+      <div class="card wide metrics"><div id="metrics"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer id="theory">
+  <div class="card"><div class="card-h" id="berTitle">BER vs E<sub>b</sub>/N<sub>0</sub></div><canvas id="cvBer"></canvas></div>
+  <div class="card"><div class="card-h">Plano de eficiencia (Shannon)</div><canvas id="cvPlane"></canvas></div>
+  <div class="card tiles-card"><div class="card-h">Teoría de la información</div><div id="tiles"></div></div>
+  <div class="card"><div class="card-h">Balance de enlace</div><canvas id="cvLink"></canvas></div>
+</footer>
+
+<div id="help" class="modal hidden"><div class="modal-body">
+  <button class="close" id="helpClose">✕</button>
+  <h2>ShannonLab — guía rápida</h2>
+  <p>Simulador extremo a extremo del <b>equivalente paso bajo</b> de un sistema de comunicaciones. Cada fotograma transmite una ráfaga de <b>8 símbolos de guarda + 64 de preámbulo + 480 de datos</b> (digital) o un bloque de 85 ms de audio (analógico) a través de toda la cadena mostrada arriba.</p>
+  <ul>
+    <li><b>Izquierda (TX)</b>: fuente (texto, PRBS-15 o PCM), codificación de fuente (ASCII / Huffman), FEC (repetición, Hamming(7,4), convolucional K=7 r=½ + Viterbi), entrelazado, mapeo Gray/diferencial, conformado (NRZ, coseno alzado, raíz de coseno alzado), DAC y amplificador de potencia (Rapp AM/AM + AM/PM).</li>
+    <li><b>Centro (CANAL)</b>: offset de temporización y deriva de reloj (ppm), multitrayecto de dos rayos, limitación de banda, desvanecimiento Rayleigh/Rice (Jakes), CFO, ruido de fase (Wiener), interferencia CW o de canal adyacente, AWGN y ruido impulsivo. El SNR puede fijarse directamente (E<sub>b</sub>/N<sub>0</sub>) o calcularse con un balance de enlace (Friis + kTB·NF).</li>
+    <li><b>Derecha (RX)</b>: ADC, filtro adaptado, sincronismo de símbolo (preámbulo + Gardner), de portadora (preámbulo + AFC + PLL dirigido por decisión), AGC, ecualizador LMS, decisor, desentrelazado, Viterbi y decodificación de fuente.</li>
+    <li><b>Sonda</b>: haz clic en cualquier punto ● del diagrama de bloques para ver la señal en ese punto (tiempo y espectro).</li>
+    <li><b>Barrido BER</b>: mide automáticamente la curva BER vs E<sub>b</sub>/N<sub>0</sub> con todas las degradaciones activas y la compara con la teoría.</li>
+    <li><b>Analógico</b>: AM, DSB-SC, SSB (USB/LSB), FM y PM con detector de envolvente, coherente o discriminador. Pulsa 🔊 para escuchar el mensaje demodulado.</li>
+  </ul>
+  <p class="dim">Atajos: <kbd>espacio</kbd> pausa · <kbd>s</kbd> paso · <kbd>r</kbd> reiniciar estadísticas · <kbd>d</kbd>/<kbd>a</kbd> digital/analógico.</p>
+  <p class="dim">Software libre bajo licencia <b>AGPL-3.0-or-later</b>. Motor DSP escrito en Rust y compilado a WebAssembly, interfaz en HTML5 Canvas sin dependencias.</p>
+</div></div>
+<div id="toast"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

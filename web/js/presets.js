@@ -1,0 +1,26 @@
+// ShannonLab — ready-made scenarios. SPDX-License-Identifier: AGPL-3.0-or-later
+// Each preset starts from the engine defaults and overrides some parameters.
+export const PRESETS = [
+  { name: "— Elige un escenario —", p: null },
+  { name: "Wi-Fi: 64-QAM RRC + FEC conv. (5.8 GHz)", p: { MOD: 9, FEC: 3, ILV: 1, PULSE: 2, ROLLOFF: 0.25, RS: 20e6, FC: 5.8e9, EBN0: 16 } },
+  { name: "Satélite DVB-S2: 8-PSK, PA saturado, ruido de fase", p: { MOD: 5, LINK_MODE: 1, FC: 12e9, DIST: 36000, PTX: 50, GTX: 45, GRX: 38, NF: 1.2, RS: 27.5e6, ROLLOFF: 0.2, PA_ON: 1, PA_IBO: 3, PN: 0.3, PLL_BW: 0.01, FEC: 3 } },
+  { name: "Satélite 32-APSK (constelación en anillos)", p: { MOD: 15, EBN0: 20, RS: 30e6, FC: 12e9, ROLLOFF: 0.2 } },
+  { name: "Telefonía digital PCM G.711 (8 kHz × 8 bit, ley µ)", p: { SRC: 2, PCM_FS: 8000, PCM_BITS: 8, PCM_MULAW: 1, MSG_TYPE: 2, MSG_FREQ: 700, MOD: 4, EBN0: 10 } },
+  { name: "Aliasing: muestreo por debajo de Nyquist", p: { SRC: 2, PCM_FS: 3000, PCM_BITS: 6, MSG_TYPE: 0, MSG_FREQ: 2200, MOD: 4, EBN0: 20 } },
+  { name: "Móvil: QPSK en canal Rayleigh (Doppler 200 Hz)", p: { MOD: 4, FADING: 1, DOPPLER: 200, RS: 24300, FC: 900e6, EBN0: 20, RX_EQ: 0, RX_CARRIER: 3 } },
+  { name: "Multitrayecto severo + ecualizador LMS (16-QAM)", p: { MOD: 7, MP_ON: 1, MP_DELAY: 1.5, MP_GAIN: -3, MP_PHASE: 120, RX_EQ: 1, EBN0: 24 } },
+  { name: "Sin sincronización: CFO + deriva de reloj", p: { MOD: 4, CFO: 2500, TOFS: 0.3, PPM: 300, RX_TIMING: 1, RX_CARRIER: 1, EBN0: 25 } },
+  { name: "Recuperación: CFO + reloj con Gardner y PLL", p: { MOD: 7, CFO: 2500, PHASE: 50, TOFS: 0.3, PPM: 300, RX_TIMING: 2, RX_CARRIER: 2, EBN0: 22 } },
+  { name: "Interferencia de canal adyacente (C/I 10 dB)", p: { MOD: 7, INTERF: 2, CI: 10, INTERF_F: 1.1, EBN0: 25 } },
+  { name: "Ruido impulsivo + entrelazado + Viterbi", p: { MOD: 4, IMP_RATE: 6, IMP_LEVEL: 18, FEC: 3, ILV: 1, EBN0: 12 } },
+  { name: "Huffman vs ASCII: codificación de fuente", p: { SRC: 0, SRC_CODE: 1, MOD: 4, EBN0: 9 } },
+  { name: "2-FSK no coherente (h = 1)", p: { MOD: 16, FSK_H: 1, EBN0: 12, RS: 9600, FC: 433e6 } },
+  { name: "4096-QAM: al límite de Shannon", p: { MOD: 13, EBN0: 34, ROLLOFF: 0.25 } },
+  { name: "Enlace por balance: 2.4 GHz a 3 km", p: { MOD: 9, LINK_MODE: 1, FC: 2.4e9, DIST: 3, PTX: 20, GTX: 12, GRX: 12, NF: 4, RS: 5e6 } },
+  { name: "Analógico: AM broadcast onda media", p: { MODE: 1, AN_MOD: 0, AM_MU: 0.8, FC: 1e6, MSG_TYPE: 2, MSG_FREQ: 700, EBN0: 30, AN_DET: 0 } },
+  { name: "Analógico: AM sobremodulada (µ = 1.3)", p: { MODE: 1, AN_MOD: 0, AM_MU: 1.3, FC: 1e6, MSG_TYPE: 0, MSG_FREQ: 800, EBN0: 40, AN_DET: 0 } },
+  { name: "Analógico: FM broadcast (β = 3)", p: { MODE: 1, AN_MOD: 4, FM_DEV: 15000, FC: 98e6, MSG_TYPE: 2, MSG_FREQ: 700, EBN0: 25 } },
+  { name: "Analógico: umbral FM (γ bajo)", p: { MODE: 1, AN_MOD: 4, FM_DEV: 15000, FC: 98e6, MSG_TYPE: 0, MSG_FREQ: 1000, EBN0: 8 } },
+  { name: "Analógico: SSB con error de frecuencia (efecto 'pato')", p: { MODE: 1, AN_MOD: 2, AN_DET: 1, RX_CARRIER: 1, CFO: 150, MSG_TYPE: 2, MSG_FREQ: 700, EBN0: 35 } },
+  { name: "Analógico: DSB-SC con PLL de Costas", p: { MODE: 1, AN_MOD: 1, AN_DET: 1, RX_CARRIER: 2, PLL_BW: 0.02, CFO: 60, PHASE: 70, MSG_TYPE: 2, EBN0: 30 } },
+];
