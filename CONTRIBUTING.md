@@ -28,4 +28,11 @@ cargo test --release --manifest-path engine/Cargo.toml
 
 OFDM con prefijo cíclico, MSK/GMSK, códigos LDPC/turbo, decodificación soft, diversidad/MIMO, canales selectivos tipo EPA/ETU, i18n de la interfaz.
 
-Al contribuir aceptas que tu aportación se distribuya bajo la doble licencia del proyecto (MIT o Apache-2.0, a elección de quien lo use).
+## Licencia de las contribuciones
+
+ShannonLab tiene doble licencia, [MIT](LICENSE-MIT) o [Apache-2.0](LICENSE-APACHE), a elección de quien lo use. Al enviar una contribución (un *pull request*, parche, código, tests, documentación o datos) confirmas que:
+
+1. La has escrito tú, o tienes derecho a aportarla, y no incluye código copiado de proyectos con una licencia incompatible con MIT y Apache-2.0 (por ejemplo, código GPL o AGPL, o código sin licencia).
+2. La publicas bajo la misma doble licencia, MIT o Apache-2.0, como el resto del proyecto.
+
+Conservas el copyright de tu contribución.
