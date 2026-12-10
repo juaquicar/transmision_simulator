@@ -236,3 +236,5 @@ body.media .rx-viz { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
 body.media.simple .rx-viz { grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr) auto; }
 
 #speedVal { font: 600 11px var(--mono); color: #e6edf5; min-width: 44px; display: inline-block; text-align: right; }
+#preset { max-width: 300px; text-overflow: ellipsis; }
+header { min-width: 0; overflow: hidden; }
