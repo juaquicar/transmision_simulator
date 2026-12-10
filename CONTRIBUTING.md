@@ -28,4 +28,4 @@ cargo test --release --manifest-path engine/Cargo.toml
 
 OFDM con prefijo cíclico, MSK/GMSK, códigos LDPC/turbo, decodificación soft, diversidad/MIMO, canales selectivos tipo EPA/ETU, i18n de la interfaz.
 
-Al contribuir aceptas que tu aportación se distribuya bajo la licencia AGPL-3.0-or-later del proyecto.
+Al contribuir aceptas que tu aportación se distribuya bajo la doble licencia del proyecto (MIT o Apache-2.0, a elección de quien lo use).

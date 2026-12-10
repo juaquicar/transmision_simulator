@@ -1,5 +1,5 @@
 // ShannonLab — parameter controls (declarative definitions + DOM builder).
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { si, fx } from "./format.js";
 
 const DIG = 0, ANA = 1;

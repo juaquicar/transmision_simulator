@@ -1,5 +1,5 @@
 // ShannonLab — interactive block diagram of the full TX → channel → RX chain.
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { MOD_NAMES, AN_NAMES, FEC_NAMES, PULSE_NAMES } from "./controls.js";
 
 const NS = "http://www.w3.org/2000/svg";

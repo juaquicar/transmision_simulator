@@ -1,5 +1,5 @@
 // ShannonLab — application: wiring engine, controls, diagram and plots.
-// Copyright (C) 2026 Juan Manuel Quijada — SPDX-License-Identifier: AGPL-3.0-or-later
+// Copyright (C) 2026 Juan Manuel Quijada — SPDX-License-Identifier: MIT OR Apache-2.0
 import { Engine } from "./engine.js";
 import { Controls, TX_DEFS, CH_DEFS, RX_DEFS, MOD_NAMES, AN_NAMES, FEC_NAMES } from "./controls.js";
 import { Chain, PROBES_DIG, PROBES_ANA } from "./chain.js";

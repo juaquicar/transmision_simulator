@@ -1,4 +1,4 @@
-// ShannonLab — ready-made scenarios. SPDX-License-Identifier: AGPL-3.0-or-later
+// ShannonLab — ready-made scenarios. SPDX-License-Identifier: MIT OR Apache-2.0
 // Each preset starts from the engine defaults and overrides some parameters.
 export const PRESETS = [
   { name: "— Elige un escenario —", p: null },

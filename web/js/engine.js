@@ -1,5 +1,5 @@
 // ShannonLab — thin wrapper over the Rust/WebAssembly DSP engine.
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { P, M, O } from "./consts.js";
 export { P, M, O };
 

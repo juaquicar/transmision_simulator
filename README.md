@@ -7,7 +7,7 @@ Motor DSP en **Rust → WebAssembly**, interfaz en Canvas. Todo en una sola pant
 
 [![Demo en vivo](https://img.shields.io/badge/demo-juaquicar.github.io%2Ftransmision__simulator-00e5ff?style=for-the-badge)](https://juaquicar.github.io/transmision_simulator/)
 [![CI](https://github.com/juaquicar/transmision_simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/juaquicar/transmision_simulator/actions/workflows/ci.yml)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT_OR_Apache--2.0-blue.svg)](#licencia)
 ![Rust](https://img.shields.io/badge/Rust-WebAssembly-orange?logo=rust)
 ![Sin dependencias](https://img.shields.io/badge/runtime_deps-0-success)
 
@@ -129,7 +129,7 @@ cargo test --release --manifest-path engine/Cargo.toml
 
 ## Licencia
 
-© 2026 Juanma Quijada y colaboradores. Distribuido bajo **GNU Affero General Public License v3.0 o posterior** — ver [LICENSE](LICENSE). Si ofreces una versión modificada como servicio en red, debes publicar su código fuente.
+© 2026 Juanma Quijada y colaboradores. Doble licencia **MIT o Apache-2.0**, a tu elección — ver [LICENSE-MIT](LICENSE-MIT) y [LICENSE-APACHE](LICENSE-APACHE). Puedes usarlo, modificarlo y redistribuirlo libremente, también en clase, en cursos y en productos comerciales, conservando el aviso de copyright.
 
 ---
 
@@ -144,4 +144,4 @@ cargo test --release --manifest-path engine/Cargo.toml
 - Analog: AM, DSB-SC, SSB, FM, PM with envelope/coherent (PLL/Costas) detection, measured output SNR vs theory and live audio.
 - Theory panels: BER vs Eb/N0 (AWGN, Rayleigh, Shannon limit), Shannon efficiency plane, entropy & capacity, graphical link budget, automatic BER sweep, shareable URLs.
 
-Live demo: **https://juaquicar.github.io/transmision_simulator/** · License: **AGPL-3.0-or-later**.
+Live demo: **https://juaquicar.github.io/transmision_simulator/** · License: **MIT OR Apache-2.0**.

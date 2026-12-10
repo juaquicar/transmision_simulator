@@ -2,7 +2,7 @@
 //! simulator compiled to WebAssembly.
 //!
 //! Copyright (C) 2026 Juan Manuel Quijada
-//! SPDX-License-Identifier: AGPL-3.0-or-later
+//! SPDX-License-Identifier: MIT OR Apache-2.0
 //!
 //! The engine works on the complex-baseband equivalent of the passband system.
 //! Every call to [`Sim::step`] simulates one burst (digital) or one block of

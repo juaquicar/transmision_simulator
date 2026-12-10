@@ -1,5 +1,5 @@
 // ShannonLab — Canvas renderers (oscilloscope, spectrum, constellations, eye, BER...).
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { si } from "./format.js";
 
 export const C = {

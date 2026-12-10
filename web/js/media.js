@@ -1,7 +1,7 @@
 // ShannonLab — multimedia sources: image, short clip and voice note.
 // The payload is sent UNCOMPRESSED (raw RGB pixels / 8-bit µ-law samples) so that
 // every bit error is visible as a wrong pixel or audible as a click, just like a raw link.
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT OR Apache-2.0
 import { C } from "./plots.js";
 
 export const IMG = { w: 64, h: 48 };

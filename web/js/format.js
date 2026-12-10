@@ -1,4 +1,4 @@
-// Formatting helpers. SPDX-License-Identifier: AGPL-3.0-or-later
+// Formatting helpers. SPDX-License-Identifier: MIT OR Apache-2.0
 const PFX = [[1e12, "T"], [1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"]];
 export function si(v, unit = "", digits = 3) {
   if (!isFinite(v)) return "—";

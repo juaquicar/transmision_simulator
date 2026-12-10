@@ -2,7 +2,7 @@
 name = "shannonlab-engine"
 version = "1.0.0"
 edition = "2021"
-license = "AGPL-3.0-or-later"
+license = "MIT OR Apache-2.0"
 description = "DSP engine of ShannonLab: end-to-end analog & digital telecommunication system simulator (Rust -> WebAssembly)"
 repository = "https://github.com/juaquicar/transmision_simulator"
 
