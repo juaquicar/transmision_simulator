@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado [SemVer](https://semver.org/lang/es/).
 
+## [1.2.1] — 2026-12-14
+
+### Corregido
+- Monitores grandes (27"–32" QHD/4K): la interfaz se escala para conservar las proporciones del diseño de referencia (1920 px) en vez de quedar diminuta y con las gráficas desproporcionadas.
+- Las gráficas se vuelven a medir al mover la ventana entre pantallas con distinta densidad de píxeles (p. ej. del portátil Retina a un monitor externo).
+
 ## [1.2.0] — 2026-12-10
 
 ### Añadido

@@ -10,21 +10,29 @@ const FONT = "10px Inter, system-ui, sans-serif";
 const MONO = "10px 'JetBrains Mono', ui-monospace, monospace";
 
 export class Cv {
+  static all = new Set();
   constructor(el) {
     this.el = el;
     this.ctx = el.getContext("2d");
     this.w = 1; this.h = 1;
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(el);
+    Cv.all.add(this);
     this.resize();
   }
   resize() {
+    // Layout size (CSS px, unaffected by the page zoom set in fit.js) drives the drawing
+    // coordinates; the on-screen size (which does include zoom) drives the backing store, so
+    // plots stay sharp and their text scales with the rest of the interface.
     const r = this.el.getBoundingClientRect();
     const d = window.devicePixelRatio || 1;
-    this.w = Math.max(10, r.width); this.h = Math.max(10, r.height);
-    this.el.width = Math.round(this.w * d); this.el.height = Math.round(this.h * d);
-    this.ctx.setTransform(d, 0, 0, d, 0, 0);
-    this.dpr = d;
+    const w = Math.max(10, this.el.clientWidth || r.width), h = Math.max(10, this.el.clientHeight || r.height);
+    const pw = Math.max(1, Math.round(Math.max(10, r.width) * d)), ph = Math.max(1, Math.round(Math.max(10, r.height) * d));
+    if (pw === this.el.width && ph === this.el.height && w === this.w && h === this.h) return;
+    this.w = w; this.h = h;
+    this.el.width = pw; this.el.height = ph;
+    this.ctx.setTransform(pw / w, 0, 0, ph / h, 0, 0);
+    this.dpr = pw / w;
   }
   clear() { const c = this.ctx; c.fillStyle = C.bg; c.fillRect(0, 0, this.w, this.h); }
 }
@@ -815,3 +823,11 @@ export function drawBitGrid(cv, bits, ref, title) {
   }
   label(c, title + (ref ? ` · ${err} errores` : ""), m.l, 11, err ? C.err : C.txt2, "left", "600 9.5px Inter");
 }
+
+// Re-measure every canvas when the window is resized or moved to a screen with another pixel
+// density (ResizeObserver does not fire if only devicePixelRatio changes).
+const remeasure = () => Cv.all.forEach((cv) => cv.resize());
+window.addEventListener("resize", remeasure);
+(function watchDpr() {
+  matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener("change", () => { remeasure(); watchDpr(); }, { once: true });
+})();
